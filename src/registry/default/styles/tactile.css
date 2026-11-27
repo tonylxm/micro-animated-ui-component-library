@@ -1,4 +1,4 @@
-/* @tonylxm/tactile v0.1.2
+/* @tonylxm/tactile v0.1.4
    Motion and depth tokens. Import after `tailwindcss` and the shadcn theme. Colours and radius stay on
    shadcn's variables, so this file only adds motion, depth and a few base rules. */
 

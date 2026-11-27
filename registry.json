@@ -8,6 +8,7 @@
       "type": "registry:file",
       "title": "Tactile tokens",
       "description": "Motion and depth tokens: easings, durations, press scale, raised shadows, shimmer. Import after the shadcn theme.",
+      "css": { "@import \"./styles/tactile.css\"": {} },
       "files": [
         {
           "path": "src/registry/default/styles/tactile.css",
@@ -29,7 +30,7 @@
       "title": "Button",
       "description": "Raised button that presses in quickly and springs back slower.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["utils", "@tonylxm/tactile", "@tonylxm/use-press"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-press.json"],
       "files": [{ "path": "src/registry/default/ui/button.tsx", "type": "registry:ui" }]
     },
     {
@@ -38,7 +39,7 @@
       "title": "Tabs",
       "description": "Base UI tabs with a sliding, springy selection pill.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "@tonylxm/tactile", "@tonylxm/use-press"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-press.json"],
       "files": [{ "path": "src/registry/default/ui/tabs.tsx", "type": "registry:ui" }]
     },
     {
@@ -46,7 +47,7 @@
       "type": "registry:ui",
       "title": "Sliding indicator",
       "description": "A pill that slides to a control's selected item: pressed toggle, aria-current link or checked radio.",
-      "registryDependencies": ["utils", "@tonylxm/tactile"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json"],
       "files": [{ "path": "src/registry/default/ui/sliding-indicator.tsx", "type": "registry:ui" }]
     },
     {
@@ -55,7 +56,7 @@
       "title": "Segmented control",
       "description": "Single-choice toggle group that always keeps one value, with a sliding pill.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "@tonylxm/tactile", "@tonylxm/sliding-indicator", "@tonylxm/use-press"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/sliding-indicator.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-press.json"],
       "files": [{ "path": "src/registry/default/ui/segmented-control.tsx", "type": "registry:ui" }]
     },
     {
@@ -63,32 +64,32 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Synced shimmer skeleton and a useSkeleton hook that avoids flashes on fast loads.",
-      "registryDependencies": ["utils", "@tonylxm/tactile"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json"],
       "files": [{ "path": "src/registry/default/ui/skeleton.tsx", "type": "registry:ui" }]
     },
     {
       "name": "button-demo",
       "type": "registry:example",
-      "registryDependencies": ["@tonylxm/button"],
+      "registryDependencies": ["https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json"],
       "dependencies": ["lucide-react"],
       "files": [{ "path": "src/registry/default/examples/button-demo.tsx", "type": "registry:example" }]
     },
     {
       "name": "tabs-demo",
       "type": "registry:example",
-      "registryDependencies": ["@tonylxm/tabs"],
+      "registryDependencies": ["https://micro-animated-ui-component-library.tonylim.workers.dev/r/tabs.json"],
       "files": [{ "path": "src/registry/default/examples/tabs-demo.tsx", "type": "registry:example" }]
     },
     {
       "name": "segmented-control-demo",
       "type": "registry:example",
-      "registryDependencies": ["@tonylxm/segmented-control"],
+      "registryDependencies": ["https://micro-animated-ui-component-library.tonylim.workers.dev/r/segmented-control.json"],
       "files": [{ "path": "src/registry/default/examples/segmented-control-demo.tsx", "type": "registry:example" }]
     },
     {
       "name": "skeleton-demo",
       "type": "registry:example",
-      "registryDependencies": ["@tonylxm/skeleton", "@tonylxm/button"],
+      "registryDependencies": ["https://micro-animated-ui-component-library.tonylim.workers.dev/r/skeleton.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json"],
       "files": [{ "path": "src/registry/default/examples/skeleton-demo.tsx", "type": "registry:example" }]
     }
   ]

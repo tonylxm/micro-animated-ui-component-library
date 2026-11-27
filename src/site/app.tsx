@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/default/ui/tabs"
 import { items, type GalleryItem } from "./items"
 import { MotionLab } from "./motion-lab"
 
-const NAMESPACE = "@tonylxm"
+const REGISTRY_URL = "https://micro-animated-ui-component-library.tonylim.workers.dev/r"
 
 function readStored(key: string) {
   try {
@@ -80,7 +80,7 @@ function ThemeToggle({ theme, onToggle }: { theme: string; onToggle: () => void 
 }
 
 function InstallCommand({ name }: { name: string }) {
-  const command = `pnpm dlx shadcn@latest add ${NAMESPACE}/${name}`
+  const command = `pnpm dlx shadcn@latest add ${REGISTRY_URL}/${name}.json`
   const [copied, setCopied] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -134,7 +134,7 @@ export function App() {
         <div className="min-w-0">
           <h1 className="text-xl font-semibold">Tactile UI</h1>
           <p className="text-sm text-muted-foreground">
-            Components with motion that feels physical. Install with shadcn from {NAMESPACE}.
+            Components with motion that feels physical. Install any item with one shadcn command.
           </p>
         </div>
         <ThemeToggle theme={theme} onToggle={toggleTheme} />

@@ -5,8 +5,9 @@ Personal shadcn registry (Vite + React + Tailwind 4 + Base UI) and its gallery s
 ## Non-negotiables
 - Only `src/registry/default/` ships. Site code lives in `src/site/` and never imports into registry files.
 - Registry files import `@/lib/utils` and `@/registry/default/ui/<name>`, so shadcn rewrites them on install.
-- Motion follows the `frontend-design` skill (motion.md, tactile.md). Transition named properties only, never `transition: all`. Every motion has a reduced-motion path.
+- Motion and depth rules: [docs/tactile.md](docs/tactile.md). Transition named properties only, never `transition: all`. Every motion has a reduced-motion path.
 - Changing an item bumps the version in its first-line comment and adds a CHANGELOG entry.
+- Items name each other by full Worker URL in `registryDependencies` (not `@tonylxm/...`), so a single-URL install works with no `components.json` edit. Keep the domain in sync if the Worker moves.
 - New items: write from the idea, never copy another registry's code. Add a provenance line in `src/site/items.tsx` and the README table.
 
 ## Checks

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 (2026-11-28)
+- Install is one command: `shadcn add <Worker URL>/r/button.json`. Dependencies between items are full URLs, so projects no longer edit `components.json` first. Source of every item is unchanged.
+- `tactile`: the install adds `@import "./styles/tactile.css"` to the project's main CSS. Before, that was a manual step.
+- Gallery copy button shows the URL command.
+
 ## 0.1.3 (2026-11-21)
 - New `use-press` hook. A quick tap or trackpad click lasts 15-40ms, shorter than the press-in, so the 0.97 press barely showed. It now holds the pressed look for at least 90ms. On touch it also no longer lingers as sticky `:active`.
 - `button`, `tabs`, `segmented-control`: pressed styles key off `data-down` (set by `use-press`) instead of `:active`. They install `use-press` automatically.

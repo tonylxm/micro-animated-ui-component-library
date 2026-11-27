@@ -1,8 +1,7 @@
 # Tactile UI
 
 A personal shadcn registry: Base UI components with motion that feels physical, plus a gallery that runs on
-the same components. Motion and depth rules come from the `frontend-design` skill's
-[tactile.md](https://github.com/tonylxm/skills/blob/main/frontend-design/references/tactile.md).
+the same components. Motion and depth rules: [docs/tactile.md](docs/tactile.md).
 
 ## Items
 
@@ -19,12 +18,15 @@ Everything is written from the idea, not copied. Base UI handles behavior and ac
 
 ## Use in a project
 
-1. Add the registry to `components.json`:
-   ```json
-   "registries": { "@tonylxm": "https://micro-animated-ui-component-library.tonylim.workers.dev/r/{name}.json" }
-   ```
-2. Install: `pnpm dlx shadcn@latest add @tonylxm/button`
-3. Import the tokens once, after the shadcn theme in your global CSS: `@import "../styles/tactile.css";`
+One command, no `components.json` edit:
+
+```bash
+pnpm dlx shadcn@latest add https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json
+```
+
+It installs the item, its dependencies (`use-press`, `tactile`) and adds `@import "./styles/tactile.css"` to the project's main CSS. Swap `button` for any item name.
+
+Needs a shadcn project on the `base-nova` style (Base UI) with Tailwind 4. If shadcn asks to overwrite an existing `button.tsx`, answer yes or pass `-o`.
 
 Installed files are copies the project owns. Each file's first line names its item and version, so you can
 tell what a project has against [CHANGELOG.md](CHANGELOG.md).
