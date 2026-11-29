@@ -1,4 +1,5 @@
-// @tonylxm/button v0.1.1. shadcn base-nova button with the tactile press. Needs @tonylxm/tactile and @tonylxm/use-press.
+// @tonylxm/button v0.1.2. shadcn base-nova button with the tactile press. Needs @tonylxm/tactile and @tonylxm/use-press.
+"use client"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
@@ -11,7 +12,7 @@ const RAISED =
 // Entering the pressed state (data-down, set by usePress) uses the data-down:* timing, a quick press.
 // Leaving it uses the base timing, so the release is slower and springs back.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none transition-[scale,translate,box-shadow,background-color,color] duration-(--duration-release) ease-(--ease-spring) data-down:duration-(--duration-press) data-down:ease-out data-down:not-aria-[haspopup]:scale-(--press-scale) data-down:not-aria-[haspopup]:translate-y-px motion-reduce:data-down:scale-100 motion-reduce:data-down:translate-y-0 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none disabled:inset-shadow-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none transition-[scale,translate,box-shadow,background-color,color] duration-(--duration-release) ease-(--ease-spring) data-down:duration-(--duration-press) data-down:ease-out data-down:not-aria-[haspopup]:scale-(--press-scale) data-down:not-aria-[haspopup]:translate-y-px motion-reduce:data-down:not-aria-[haspopup]:scale-100 motion-reduce:data-down:not-aria-[haspopup]:translate-y-0 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none disabled:inset-shadow-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

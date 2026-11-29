@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 (unreleased)
+- `button`: reduced motion still scaled the pressed button to 0.97, because `not-aria-[haspopup]` raised the press rule above `motion-reduce`. The reduced rule now matches it.
+- `button`, `skeleton`: add `"use client"`, so Next.js server components can import them.
+
 ## 0.1.4 (2026-11-28)
 - Install is one command: `shadcn add <Worker URL>/r/button.json`. Dependencies between items are full URLs, so projects no longer edit `components.json` first. Source of every item is unchanged.
 - `tactile`: the install adds `@import "./styles/tactile.css"` to the project's main CSS. Before, that was a manual step.

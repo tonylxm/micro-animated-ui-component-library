@@ -1,4 +1,5 @@
-// @tonylxm/skeleton v0.1.2. Synced shimmer plus show-delay timing. Needs @tonylxm/tactile.
+// @tonylxm/skeleton v0.1.3. Synced shimmer plus show-delay timing. Needs @tonylxm/tactile.
+"use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
