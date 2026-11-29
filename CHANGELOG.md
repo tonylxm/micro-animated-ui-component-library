@@ -2,6 +2,7 @@
 
 ## 0.1.5 (unreleased)
 - `button`: reduced motion still scaled the pressed button to 0.97, because `not-aria-[haspopup]` raised the press rule above `motion-reduce`. The reduced rule now matches it.
+- `button`: the default variant showed a light ring (its transparent border exposed the page through `bg-clip-padding`), and its `hover:bg-primary/90` hover blended with the page, so it shifted between light and dark pages. It now has `border-primary` and an opaque `color-mix` hover.
 - `button`, `skeleton`: add `"use client"`, so Next.js server components can import them.
 
 ## 0.1.4 (2026-11-28)

@@ -1,4 +1,4 @@
-// @tonylxm/button v0.1.2. shadcn base-nova button with the tactile press. Needs @tonylxm/tactile and @tonylxm/use-press.
+// @tonylxm/button v0.1.5. shadcn base-nova button with the tactile press. Needs @tonylxm/tactile and @tonylxm/use-press.
 "use client"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -17,7 +17,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          `${RAISED} bg-primary text-primary-foreground hover:bg-primary/90 data-down:bg-[color-mix(in_oklch,var(--primary),black_12%)]`,
+          `${RAISED} border-primary bg-primary text-primary-foreground hover:bg-[color-mix(in_oklch,var(--primary),var(--foreground)_15%)] data-down:bg-[color-mix(in_oklch,var(--primary),black_12%)]`,
         outline:
           `${RAISED} border-border bg-background hover:bg-muted hover:text-foreground data-down:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)] aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50`,
         secondary:
