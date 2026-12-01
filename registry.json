@@ -31,7 +31,10 @@
       "description": "Raised button that presses in quickly and springs back slower.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-press.json"],
-      "files": [{ "path": "src/registry/default/ui/button.tsx", "type": "registry:ui" }]
+      "files": [
+        { "path": "src/registry/default/ui/button.tsx", "type": "registry:ui" },
+        { "path": "src/registry/default/ui/button-variants.ts", "type": "registry:ui" }
+      ]
     },
     {
       "name": "tabs",

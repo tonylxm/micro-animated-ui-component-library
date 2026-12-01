@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.6 (unreleased)
+- `button`: `buttonVariants` moves to its own `button-variants.ts` (no `"use client"`). The `"use client"` added below made server components throw "Attempted to call buttonVariants() from the server". Import `buttonVariants` from `button-variants`, `Button` from `button`.
+
 ## 0.1.5 (unreleased)
 - `button`: reduced motion still scaled the pressed button to 0.97, because `not-aria-[haspopup]` raised the press rule above `motion-reduce`. The reduced rule now matches it.
 - `button`: the default variant showed a light ring (its transparent border exposed the page through `bg-clip-padding`), and its `hover:bg-primary/90` hover blended with the page, so it shifted between light and dark pages. It now has `border-primary` and an opaque `color-mix` hover.
