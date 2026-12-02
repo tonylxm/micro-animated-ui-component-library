@@ -17,7 +17,7 @@ export const items: GalleryItem[] = [
     name: "button",
     title: "Button",
     description:
-      "Raised at rest, presses in quickly, springs back slower. Ghost and icon buttons get the press only.",
+      "Raised at rest, presses in quickly, springs back slower. `pending` blocks presses at once and overlays a spinner only after 300ms.",
     provenance: "shadcn base-nova button. Press idea from sevenui, top highlight from coss.",
     Demo: ButtonDemo,
   },

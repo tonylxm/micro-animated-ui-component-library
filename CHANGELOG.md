@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+- `button`: new `pending` prop. Swapping the label for "Saving" while pending flashed on every fast answer (a sign-in error, a spam click). Now the label never changes: presses and Enter-to-submit are blocked at once (Base UI `focusableWhenDisabled`, so focus stays and nothing dims), `aria-busy` is set, and a spinner overlays the label only after 300ms, held at least 300ms. Width never changes.
+- New `use-show-delay` hook: the delay-and-hold timing, moved out of `skeleton`. `useSkeleton` keeps its API and defaults.
+
 ## 0.1.6 (unreleased)
 - `button`: `buttonVariants` moves to its own `button-variants.ts` (no `"use client"`). The `"use client"` added below made server components throw "Attempted to call buttonVariants() from the server". Import `buttonVariants` from `button-variants`, `Button` from `button`.
 

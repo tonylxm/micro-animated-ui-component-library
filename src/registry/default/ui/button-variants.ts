@@ -1,4 +1,4 @@
-// @tonylxm/button v0.1.6. Class variants for the button, with no "use client" so server components can call buttonVariants().
+// @tonylxm/button v0.2.0. Class variants for the button, with no "use client" so server components can call buttonVariants().
 import { cva } from "class-variance-authority"
 
 // Light from above at rest, nearly flat while pressed (tactile.md: raised buttons).

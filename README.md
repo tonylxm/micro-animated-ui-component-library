@@ -8,11 +8,12 @@ the same components. Motion and depth rules: [docs/tactile.md](docs/tactile.md).
 | Item | What it is | Inspired by |
 |---|---|---|
 | `tactile` | Motion and depth tokens (`src/styles/tactile.css`) | Your design notes, motion.md |
-| `button` | Raised button, quick press, slower spring release | shadcn base-nova, sevenui, coss |
+| `button` | Raised button, quick press, slower spring release, `pending` with a delayed spinner | shadcn base-nova, sevenui, coss |
 | `tabs` | Base UI tabs with a sliding spring pill | Base UI demo |
 | `segmented-control` | Single-choice toggle group that always keeps a value | coss, Milly |
 | `sliding-indicator` | The pill behind segmented control, also for links and radios | Milly |
 | `skeleton` | Synced shimmer and `useSkeleton` (150ms delay, 300ms hold) | cubby-ui |
+| `use-show-delay` | The delay-and-hold timing behind `useSkeleton` and the button spinner | Written from scratch |
 
 Everything is written from the idea, not copied. Base UI handles behavior and accessibility.
 
@@ -24,7 +25,7 @@ One command, no `components.json` edit:
 pnpm dlx shadcn@latest add https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json
 ```
 
-It installs the item, its dependencies (`use-press`, `tactile`) and adds `@import "./styles/tactile.css"` to the project's main CSS. Swap `button` for any item name.
+It installs the item, its dependencies (`use-press`, `use-show-delay`, `tactile`) and adds `@import "./styles/tactile.css"` to the project's main CSS. Swap `button` for any item name.
 
 Needs a shadcn project on the `base-nova` style (Base UI) with Tailwind 4. If shadcn asks to overwrite an existing `button.tsx`, answer yes or pass `-o`.
 

@@ -1,7 +1,8 @@
-// @tonylxm/skeleton v0.1.3. Synced shimmer plus show-delay timing. Needs @tonylxm/tactile.
+// @tonylxm/skeleton v0.1.4. Synced shimmer plus show-delay timing. Needs @tonylxm/tactile and @tonylxm/use-show-delay.
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { useShowDelay } from "@/registry/default/hooks/use-show-delay"
 
 // bg-fixed pins the gradient to the viewport, so every skeleton on the page shows one sweep in sync,
 // however late it mounted. Reduced motion gets the static fill.
@@ -22,27 +23,8 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
 
 // Whether to show a skeleton for a load: only after `delay` ms, so a fast load never flashes one, and
 // then for at least `minDuration` ms, so it never blinks off.
-function useSkeleton(loading: boolean, { delay = 150, minDuration = 300 } = {}) {
-  const [shown, setShown] = React.useState(false)
-  const shownAt = React.useRef(0)
-
-  React.useEffect(() => {
-    if (loading) {
-      // Already showing: leave shownAt alone, or the minimum hold would restart from this render.
-      if (shown) return
-      const timer = setTimeout(() => {
-        shownAt.current = Date.now()
-        setShown(true)
-      }, delay)
-      return () => clearTimeout(timer)
-    }
-    if (!shown) return
-    const left = minDuration - (Date.now() - shownAt.current)
-    const timer = setTimeout(() => setShown(false), Math.max(0, left))
-    return () => clearTimeout(timer)
-  }, [loading, shown, delay, minDuration])
-
-  return shown
+function useSkeleton(loading: boolean, options: { delay?: number; minDuration?: number } = {}) {
+  return useShowDelay(loading, options)
 }
 
 export { Skeleton, useSkeleton }

@@ -213,3 +213,95 @@ test("copy button: repeated taps keep 'Copied' for 1.5s after the last one", asy
   await expect(copy).toHaveText("Copy", { timeout: 1500 })
   expect((await copy.boundingBox())!.width).toBe(width)
 })
+
+// A pending button must look the same until the wait is long enough to notice, then overlay a spinner
+// without changing size. A fast answer (an error, a spam click) shows nothing at all.
+async function samplePending(page: Page, name: string, act: () => Promise<void>, ms: number) {
+  const button = page.getByRole("button", { name, exact: true })
+  await button.evaluate((node) => {
+    const samples: { busy: boolean; label: number; spinner: number; width: number; text: string }[] = []
+    ;(window as unknown as { __pending: typeof samples }).__pending = samples
+    const tick = () => {
+      const label = node.querySelector("[data-slot=button-label]")
+      const spinner = node.querySelector("[data-slot=button-spinner]")
+      samples.push({
+        busy: node.getAttribute("aria-busy") === "true",
+        label: label ? Number(getComputedStyle(label).opacity) : 1,
+        spinner: spinner ? Number(getComputedStyle(spinner).opacity) : 0,
+        // Layout width: the press scale is a transform and is meant to change the drawn box.
+        width: (node as HTMLElement).offsetWidth,
+        text: node.textContent ?? "",
+      })
+      requestAnimationFrame(tick)
+    }
+    tick()
+  })
+  await act()
+  await page.waitForTimeout(ms)
+  return page.evaluate(
+    () =>
+      (window as unknown as {
+        __pending: { busy: boolean; label: number; spinner: number; width: number; text: string }[]
+      }).__pending
+  )
+}
+
+test("a quick pending round trip shows no change at all", async ({ page }) => {
+  await page.goto("/")
+  const button = page.getByRole("button", { name: "Quick send", exact: true })
+  const samples = await samplePending(page, "Quick send", () => button.click(), 700)
+  expect(samples.some((s) => s.busy), "never went pending").toBe(true)
+  expect(Math.min(...samples.map((s) => s.label))).toBe(1)
+  expect(Math.max(...samples.map((s) => s.spinner))).toBe(0)
+  expect(new Set(samples.map((s) => s.width)).size).toBe(1)
+  expect(new Set(samples.map((s) => s.text)).size).toBe(1)
+})
+
+test("a slow pending button overlays a spinner, keeps its size, name and focus", async ({ page }) => {
+  await page.goto("/")
+  const button = page.getByRole("button", { name: "Slow send", exact: true })
+  const layoutWidth = () => button.evaluate((node) => (node as HTMLElement).offsetWidth)
+  const width = await layoutWidth()
+  await button.focus()
+  await page.keyboard.press("Enter")
+
+  await expect(button).toHaveAttribute("aria-busy", "true")
+  await expect(button).toBeFocused()
+  await expect(button.locator("[data-slot=button-spinner]")).toHaveCSS("opacity", "1")
+  await expect(button.locator("[data-slot=button-label]")).toHaveCSS("opacity", "0")
+  expect(await layoutWidth()).toBe(width)
+
+  await expect(button).not.toHaveAttribute("aria-busy", "true", { timeout: 3000 })
+  await expect(button.locator("[data-slot=button-label]")).toHaveCSS("opacity", "1")
+})
+
+test("a pending button ignores more clicks and Enter in its form", async ({ page }) => {
+  await page.goto("/")
+  const button = page.getByRole("button", { name: "Slow send", exact: true })
+  const count = page.getByLabel("Slow send count")
+  await expect(count).toHaveText("0")
+
+  await button.click()
+  // force: Playwright waits for aria-disabled buttons to enable, a person tapping again does not.
+  await button.click({ force: true })
+  await button.click({ force: true })
+  await page.getByLabel("Slow send note").press("Enter")
+  await expect(count).toHaveText("1")
+
+  await expect(button).not.toHaveAttribute("aria-busy", "true", { timeout: 3000 })
+  await button.click()
+  await expect(count).toHaveText("2")
+})
+
+test.describe("pending without motion", () => {
+  test.use({ reducedMotion: "reduce" })
+
+  test("the spinner does not spin", async ({ page }) => {
+    await page.goto("/")
+    const button = page.getByRole("button", { name: "Slow send", exact: true })
+    await button.click()
+    const spinner = button.locator("[data-slot=button-spinner] svg")
+    await expect(spinner).toBeVisible()
+    await expect(spinner).toHaveCSS("animation-name", "none")
+  })
+})

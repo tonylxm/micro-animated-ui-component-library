@@ -25,12 +25,19 @@
       "files": [{ "path": "src/registry/default/hooks/use-press.ts", "type": "registry:hook" }]
     },
     {
+      "name": "use-show-delay",
+      "type": "registry:hook",
+      "title": "useShowDelay",
+      "description": "Whether to show a loading indicator: only after a delay, then for a minimum hold, so fast answers never flash one.",
+      "files": [{ "path": "src/registry/default/hooks/use-show-delay.ts", "type": "registry:hook" }]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Raised button that presses in quickly and springs back slower.",
+      "description": "Raised button that presses in quickly and springs back slower, with a pending state that never flashes.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-press.json"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-press.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-show-delay.json"],
       "files": [
         { "path": "src/registry/default/ui/button.tsx", "type": "registry:ui" },
         { "path": "src/registry/default/ui/button-variants.ts", "type": "registry:ui" }
@@ -67,7 +74,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Synced shimmer skeleton and a useSkeleton hook that avoids flashes on fast loads.",
-      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/use-show-delay.json"],
       "files": [{ "path": "src/registry/default/ui/skeleton.tsx", "type": "registry:ui" }]
     },
     {
