@@ -219,13 +219,14 @@ test("copy button: repeated taps keep 'Copied' for 1.5s after the last one", asy
 async function samplePending(page: Page, name: string, act: () => Promise<void>, ms: number) {
   const button = page.getByRole("button", { name, exact: true })
   await button.evaluate((node) => {
-    const samples: { busy: boolean; label: number; spinner: number; width: number; text: string }[] = []
+    const samples: { busy: boolean; button: number; label: number; spinner: number; width: number; text: string }[] = []
     ;(window as unknown as { __pending: typeof samples }).__pending = samples
     const tick = () => {
       const label = node.querySelector("[data-slot=button-label]")
       const spinner = node.querySelector("[data-slot=button-spinner]")
       samples.push({
         busy: node.getAttribute("aria-busy") === "true",
+        button: Number(getComputedStyle(node).opacity),
         label: label ? Number(getComputedStyle(label).opacity) : 1,
         spinner: spinner ? Number(getComputedStyle(spinner).opacity) : 0,
         // Layout width: the press scale is a transform and is meant to change the drawn box.
@@ -241,7 +242,7 @@ async function samplePending(page: Page, name: string, act: () => Promise<void>,
   return page.evaluate(
     () =>
       (window as unknown as {
-        __pending: { busy: boolean; label: number; spinner: number; width: number; text: string }[]
+        __pending: { busy: boolean; button: number; label: number; spinner: number; width: number; text: string }[]
       }).__pending
   )
 }
@@ -251,6 +252,7 @@ test("a quick pending round trip shows no change at all", async ({ page }) => {
   const button = page.getByRole("button", { name: "Quick send", exact: true })
   const samples = await samplePending(page, "Quick send", () => button.click(), 700)
   expect(samples.some((s) => s.busy), "never went pending").toBe(true)
+  expect(Math.min(...samples.map((s) => s.button))).toBe(1)
   expect(Math.min(...samples.map((s) => s.label))).toBe(1)
   expect(Math.max(...samples.map((s) => s.spinner))).toBe(0)
   expect(new Set(samples.map((s) => s.width)).size).toBe(1)

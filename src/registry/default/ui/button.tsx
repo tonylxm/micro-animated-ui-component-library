@@ -31,7 +31,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }), tracksPending && "relative")}
+      className={cn(buttonVariants({ variant, size }), tracksPending && "relative", className)}
       disabled={disabled || pending}
       // Native disabled would dim the button (a flash on every quick answer) and drop focus.
       // Base UI's focusable mode blocks clicks and Enter via aria-disabled instead.
