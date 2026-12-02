@@ -307,3 +307,13 @@ test.describe("pending without motion", () => {
     await expect(spinner).toHaveCSS("animation-name", "none")
   })
 })
+
+// Its border is the same colour as its fill. With bg-clip-padding the two antialias separately at
+// fractional zoom (125%, 150%) and the page shows through as a light line along the bottom edge.
+test("default button fills under its border, so zoom shows no seam", async ({ page }) => {
+  await page.goto("/")
+  const button = page.getByRole("button", { name: "Save changes" })
+  await expect(button).toHaveCSS("background-clip", "border-box")
+  const outline = page.getByRole("button", { name: "Outline" })
+  await expect(outline).toHaveCSS("background-clip", "padding-box")
+})

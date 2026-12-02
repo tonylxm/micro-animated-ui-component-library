@@ -2,6 +2,7 @@
 
 ## 0.2.0 (unreleased)
 - `button`: new `pending` prop. Swapping the label for "Saving" while pending flashed on every fast answer (a sign-in error, a spam click). Now the label never changes: presses and Enter-to-submit are blocked at once (Base UI `focusableWhenDisabled`, so focus stays and nothing dims), `aria-busy` is set, and a spinner overlays the label only after 300ms, held at least 300ms. Width never changes.
+- `button`: the default variant showed a light line along its bottom edge at 125-175% zoom (its fill stopped at the padding box and antialiased apart from the same-colour border). It now fills under the border. Other variants are unchanged.
 - New `use-show-delay` hook: the delay-and-hold timing, moved out of `skeleton`. `useSkeleton` keeps its API and defaults.
 
 ## 0.1.6 (unreleased)
