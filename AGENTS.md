@@ -13,5 +13,8 @@ Personal shadcn registry (Vite + React + Tailwind 4 + Base UI) and its gallery s
 ## Checks
 `pnpm build`, `pnpm exec shadcn registry validate`, `pnpm test:e2e`, and a browser-e2e pass on the gallery.
 
+## Deploy
+`pnpm deploy:worker` (not `pnpm deploy`, a pnpm built-in). It refuses unless on a clean `main` that matches `origin/main`, then builds, validates and runs `wrangler deploy`. Deploy after pushing any item change, or installs keep serving the old JSON.
+
 ## Workflow
 - Solo: commit to `main`. Conventional Commits, scope is the item name (`feat(button): ...`).
