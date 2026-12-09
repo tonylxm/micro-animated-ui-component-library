@@ -26,7 +26,15 @@ One command, no `components.json` edit:
 pnpm dlx shadcn@latest add https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json
 ```
 
-It installs the item, its dependencies (`use-press`, `use-show-delay`, `tactile`) and adds `@import "./styles/tactile.css"` to the project's main CSS. Swap `button` for any item name.
+It installs the item and its dependencies (`use-press`, `use-show-delay`, `tactile`). Swap `button` for any item name.
+
+The first install of `tactile` also needs one import in your main CSS, after the shadcn theme. The path depends on where that file lives, so the install prints it instead of guessing:
+
+| Main CSS | Import |
+|---|---|
+| `src/index.css` (Vite) | `@import "./styles/tactile.css";` |
+| `src/styles/global.css` (Astro) | `@import "./tactile.css";` |
+| `src/app/globals.css` (Next) | `@import "../styles/tactile.css";` |
 
 Needs a shadcn project on the `base-nova` style (Base UI) with Tailwind 4. If shadcn asks to overwrite an existing `button.tsx`, answer yes or pass `-o`.
 

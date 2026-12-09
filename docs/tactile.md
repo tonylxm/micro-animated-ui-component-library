@@ -2,7 +2,7 @@
 
 Read this with Impeccable `animate` and Emil's `animation-vocabulary` when a control should feel physical: buttons, tabs, toggles, segmented controls, skeletons. Timing, easing basics and reduced motion come from Impeccable and are not repeated here. A pinned brief or `DESIGN.md` overrides anything here.
 
-Reference code and token values: this repo (`src/registry/default/`). Install with one command, for example `pnpm dlx shadcn@latest add https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json`. It adds `tactile.css` and its import, and `use-press`. Items: `tactile`, `button`, `tabs`, `segmented-control`, `sliding-indicator`, `skeleton`.
+Reference code and token values: this repo (`src/registry/default/`). Install with one command, for example `pnpm dlx shadcn@latest add https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json`. It adds `tactile.css` and `use-press`; add the `tactile.css` import yourself (path per stack in the README). Items: `tactile`, `button`, `tabs`, `segmented-control`, `sliding-indicator`, `skeleton`.
 
 ## Where it applies
 | Surface | Feel |

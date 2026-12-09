@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.2.0 (unreleased)
+- `tactile`: the install no longer edits the main CSS. It wrote `@import "./styles/tactile.css"`, which is only right when the main CSS is `src/index.css` (Vite); Astro (`src/styles/global.css`) and Next (`src/app/globals.css`) builds then failed to resolve it. No single path works in all three (tsconfig aliases fail under `@tailwindcss/postcss`), so the install now prints the import for each stack. Existing projects: check the import points at `src/styles/tactile.css` and delete any duplicate.
 - New `accordion`: Base UI accordion whose panels animate height and opacity on `--ease-slide`, retargeting mid-flight. Panels default to `hiddenUntilFound`, so closed text stays in server HTML and find-in-page opens it. Reduced motion keeps the fade and drops the height and chevron motion.
 - `button`: new `pending` prop. Swapping the label for "Saving" while pending flashed on every fast answer (a sign-in error, a spam click). Now the label never changes: presses and Enter-to-submit are blocked at once (Base UI `focusableWhenDisabled`, so focus stays and nothing dims), `aria-busy` is set, and a spinner overlays the label only after 300ms, held at least 300ms. Width never changes.
 - `button`: the default variant showed a light line along its bottom edge at 125-175% zoom (its fill stopped at the padding box and antialiased apart from the same-colour border). It now fills under the border. Other variants are unchanged.

@@ -8,7 +8,7 @@
       "type": "registry:file",
       "title": "Tactile tokens",
       "description": "Motion and depth tokens: easings, durations, press scale, raised shadows, shimmer. Import after the shadcn theme.",
-      "css": { "@import \"./styles/tactile.css\"": {} },
+      "docs": "Add one import to your main CSS, after the shadcn theme. The path depends on where that file lives: src/index.css (Vite) -> @import \"./styles/tactile.css\"; src/styles/global.css (Astro) -> @import \"./tactile.css\"; src/app/globals.css (Next) -> @import \"../styles/tactile.css\".",
       "files": [
         {
           "path": "src/registry/default/styles/tactile.css",
