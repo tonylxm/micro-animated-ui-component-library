@@ -1,4 +1,5 @@
 import type { ComponentType } from "react"
+import AccordionDemo from "@/registry/default/examples/accordion-demo"
 import ButtonDemo from "@/registry/default/examples/button-demo"
 import SegmentedControlDemo from "@/registry/default/examples/segmented-control-demo"
 import SkeletonDemo from "@/registry/default/examples/skeleton-demo"
@@ -44,5 +45,13 @@ export const items: GalleryItem[] = [
       "One synced shimmer across the page. useSkeleton waits 150ms before showing and holds at least 300ms.",
     provenance: "Synced shimmer idea from cubby-ui. Written from scratch.",
     Demo: SkeletonDemo,
+  },
+  {
+    name: "accordion",
+    title: "Accordion",
+    description:
+      "Panels flow open and closed on the slide curve, with a short fade. Closed answers stay in the page for search and find-in-page.",
+    provenance: "Base UI Accordion and its measured panel height. Written from scratch.",
+    Demo: AccordionDemo,
   },
 ]
