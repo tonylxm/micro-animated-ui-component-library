@@ -12,6 +12,7 @@ the same components. Motion and depth rules: [docs/tactile.md](docs/tactile.md).
 | `tabs` | Base UI tabs with a sliding spring pill | Base UI demo |
 | `segmented-control` | Single-choice toggle group that always keeps a value | coss, Milly |
 | `sliding-indicator` | The pill behind segmented control, also for links and radios | Milly |
+| `menu` | Base UI nav menu, hamburger morphs to an X, panel drops open with staggered items | cobal-studio mobile nav |
 | `accordion` | Base UI accordion, panels flow open and closed, hidden until found | Base UI demo |
 | `skeleton` | Synced shimmer and `useSkeleton` (150ms delay, 300ms hold) | cubby-ui |
 | `use-show-delay` | The delay-and-hold timing behind `useSkeleton` and the button spinner | Written from scratch |

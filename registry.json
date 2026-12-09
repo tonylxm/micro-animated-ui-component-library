@@ -87,6 +87,15 @@
       "files": [{ "path": "src/registry/default/ui/accordion.tsx", "type": "registry:ui" }]
     },
     {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Base UI navigation menu: a hamburger that morphs into an X and a panel that drops open from its corner, items staggered in.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils", "https://micro-animated-ui-component-library.tonylim.workers.dev/r/tactile.json"],
+      "files": [{ "path": "src/registry/default/ui/menu.tsx", "type": "registry:ui" }]
+    },
+    {
       "name": "button-demo",
       "type": "registry:example",
       "registryDependencies": ["https://micro-animated-ui-component-library.tonylim.workers.dev/r/button.json"],
@@ -116,6 +125,12 @@
       "type": "registry:example",
       "registryDependencies": ["https://micro-animated-ui-component-library.tonylim.workers.dev/r/accordion.json"],
       "files": [{ "path": "src/registry/default/examples/accordion-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "menu-demo",
+      "type": "registry:example",
+      "registryDependencies": ["https://micro-animated-ui-component-library.tonylim.workers.dev/r/menu.json"],
+      "files": [{ "path": "src/registry/default/examples/menu-demo.tsx", "type": "registry:example" }]
     }
   ]
 }

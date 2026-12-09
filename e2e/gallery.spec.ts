@@ -10,7 +10,7 @@ async function noConsoleErrors(page: Page) {
 test("every panel renders at phone width with no sideways scroll", async ({ page }) => {
   const errors = await noConsoleErrors(page)
   await page.goto("/")
-  for (const name of ["Button", "Tabs", "Segmented control", "Skeleton", "Motion lab"]) {
+  for (const name of ["Button", "Tabs", "Segmented control", "Skeleton", "Menu", "Motion lab"]) {
     await page.getByRole("tab", { name, exact: true }).first().click()
     await expect(page.getByRole("tabpanel", { name, exact: true })).toBeVisible()
     const overflow = await page.evaluate(
@@ -316,4 +316,85 @@ test("default button fills under its border, so zoom shows no seam", async ({ pa
   await expect(button).toHaveCSS("background-clip", "border-box")
   const outline = page.getByRole("button", { name: "Outline" })
   await expect(outline).toHaveCSS("background-clip", "padding-box")
+})
+
+test("menu opens from its trigger, closes on Escape, outside click and link click", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("tab", { name: "Menu", exact: true }).click()
+  const trigger = page.getByRole("button", { name: "Menu", exact: true })
+  const menu = page.getByRole("menu")
+  await expect(trigger).toHaveCSS("user-select", "none")
+  await expect(trigger).toHaveCSS("touch-action", "manipulation")
+
+  await trigger.click()
+  await expect(menu).toBeVisible()
+  await expect(menu.getByRole("menuitem", { name: "Work" })).toHaveAttribute("aria-current", "page")
+  await page.keyboard.press("Escape")
+  await expect(menu).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+
+  await trigger.click()
+  await expect(menu).toBeVisible()
+  await page.getByRole("heading", { name: "Tactile UI" }).click()
+  await expect(menu).toHaveCount(0)
+
+  await trigger.click()
+  await menu.getByRole("menuitem", { name: "Services" }).click()
+  await expect(menu).toHaveCount(0)
+})
+
+test("menu never sticks under rapid toggling", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("tab", { name: "Menu", exact: true }).click()
+  const trigger = page.getByRole("button", { name: "Menu", exact: true })
+  const menu = page.getByRole("menu")
+
+  for (let i = 0; i < 5; i++) {
+    await trigger.click({ delay: 0 })
+    await page.waitForTimeout(40)
+  }
+  await expect(trigger).toHaveAttribute("data-popup-open", "")
+  await expect(menu).toHaveCSS("opacity", "1")
+
+  for (let i = 0; i < 4; i++) {
+    await trigger.click({ delay: 0 })
+    await page.waitForTimeout(40)
+  }
+  await expect(trigger).toHaveAttribute("data-popup-open", "")
+  await trigger.click()
+  await expect(menu).toHaveCount(0)
+  await expect(trigger).not.toHaveAttribute("data-popup-open")
+})
+
+test.describe("menu without motion", () => {
+  test.use({ reducedMotion: "reduce" })
+
+  test("fades only: no drop, scale, stagger or bar rotation", async ({ page }) => {
+    await page.goto("/")
+    await page.getByRole("tab", { name: "Menu", exact: true }).click()
+    const trigger = page.getByRole("button", { name: "Menu", exact: true })
+    await expect(trigger.locator("path").first()).toHaveCSS("transition-duration", "0s")
+
+    await trigger.evaluate(() => {
+      const seen: string[] = []
+      ;(window as unknown as { __moved: string[] }).__moved = seen
+      const tick = () => {
+        const popup = document.querySelector("[data-slot=menu-popup]")
+        if (popup) {
+          const els = [popup, ...popup.querySelectorAll("[data-slot=menu-link]")]
+          for (const el of els) {
+            const { translate, scale } = getComputedStyle(el)
+            if (translate !== "none" || scale !== "none") seen.push(`${translate} ${scale}`)
+          }
+        }
+        requestAnimationFrame(tick)
+      }
+      tick()
+    })
+    await trigger.click()
+    await page.waitForTimeout(300)
+    await trigger.click()
+    await page.waitForTimeout(250)
+    expect(await page.evaluate(() => (window as unknown as { __moved: string[] }).__moved)).toEqual([])
+  })
 })
