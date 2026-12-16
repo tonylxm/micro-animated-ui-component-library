@@ -1,4 +1,4 @@
-// @tonylxm/menu v0.1.0. Base UI menu for site navigation: a hamburger that morphs into an X, and a panel that drops open from it. Needs @tonylxm/tactile.
+// @tonylxm/menu v0.1.1. Base UI menu for site navigation: a hamburger that morphs into an X, and a panel that drops open from it. Needs @tonylxm/tactile.
 "use client"
 import type * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
@@ -97,7 +97,9 @@ function MenuPopup({
 // Items rise 4px in 30ms apart while the panel opens. On close they leave with the panel, no stagger.
 const itemClass = cn(
   "flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left outline-none",
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground",
+  "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
+  // Current page gets weight and a trailing dot, not the fill: sharing the hover fill showed two highlighted items.
+  "aria-[current=page]:font-medium aria-[current=page]:after:ml-auto aria-[current=page]:after:size-1.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-current aria-[current=page]:after:content-['']",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   "motion-safe:transition-[opacity,translate] motion-safe:duration-200 motion-safe:ease-out",
   "motion-safe:group-data-starting-style/menu-popup:translate-y-1 motion-safe:group-data-starting-style/menu-popup:opacity-0",
